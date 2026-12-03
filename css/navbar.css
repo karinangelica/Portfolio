@@ -2,10 +2,11 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(242, 244, 248, 0.88);
+  background: rgba(10, 16, 32, 0.96);
+  color: #f1f6fb;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--garis);
+  border-bottom: 1px solid #24304a;
 }
 
 .navdiv {
@@ -53,15 +54,15 @@
   display: block;
   padding: 8px 14px;
   border-radius: 999px;
-  color: var(--tinta-lembut);
+  color: #b8c4d9;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .navlink a:hover {
-  background: var(--putih);
-  color: var(--tinta);
+  background: #1a2742;
+  color: #fff;
 }
 
 .navbar .btn {
@@ -103,3 +104,23 @@
     font-size: 0.9375rem;
   }
 }
+
+.navbar :focus-visible {
+  outline-color: #8fe3ea;
+}
+
+.logo-mark { position: relative; }
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: -30%;
+  bottom: -30%;
+  border: 2px solid var(--uranus);
+  border-radius: 50%;
+  opacity: 0;
+  transform: rotate(-60deg) scale(.5);
+  transition: .4s;
+}
+.logo:hover .logo-mark::after { opacity: 1; transform: rotate(15deg) scale(1); }
