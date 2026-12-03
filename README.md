@@ -30,5 +30,3 @@ images/                 foto, screenshot, sertifikat, halaman karya tulis, layar
 - `bridge.js` menggantikan `google.script.run`: panggilan dari panel dikirim ke halaman induk lewat `postMessage`.
 - `mock-apps-script.js` meniru `SpreadsheetApp`, `HtmlService`, `Utilities`, dan `Logger` di memori.
 - `shell.js` dan `shell.css` menggambar tampilan spreadsheet. Saat dibuka, demo menjalankan `setupAwal()`, `onOpen()`, dan `bukaSidebar()` dari Code.gs. Archipelore memakai JavaScript aslinya. Demo Password Checker memakai JavaScript kecil untuk memuat Python (Pyodide) saat pengunjung mulai mencoba.
-
-Catatan: video Sankalpa diputar dari Google Drive, jadi akses file di Drive harus "Siapa saja yang memiliki link".
