@@ -814,6 +814,187 @@
       <a href="#top">Kembali ke atas</a>
     </div>
   </footer>
+  <script>
+(() => {
+  const diam = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const adaMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const hero = document.querySelector(".hero");
+  let planet;
+  if (hero) {
+    planet = document.createElement("div");
+    planet.className = "uranus-planet";
+    planet.setAttribute("aria-hidden", "true");
+    planet.innerHTML = `
+      <svg viewBox="0 0 300 300">
+        <defs>
+          <radialGradient id="uranus-warna" cx="35%" cy="35%" r="75%">
+            <stop offset="0" stop-color="#d9fbfb"/>
+            <stop offset=".5" stop-color="#7fd6de"/>
+            <stop offset="1" stop-color="#2a8fa8"/>
+          </radialGradient>
+        </defs>
+        <g transform="rotate(8 150 150)" fill="none" stroke="#2a8fa8">
+          <path d="M150 15A38 135 0 0 0 150 285" stroke-width="3" opacity=".4"/>
+        </g>
+        <circle cx="150" cy="150" r="80" fill="url(#uranus-warna)"/>
+        <g transform="rotate(8 150 150)" fill="none" stroke="#2a8fa8">
+          <path d="M150 15A38 135 0 0 1 150 285" stroke-width="3"/>
+          <path d="M150 28A30 122 0 0 1 150 272" stroke-width="1" opacity=".6"/>
+        </g>
+      </svg>`;
+    hero.appendChild(planet);
+  }
+
+  if (hero) {
+    const kanvas = document.createElement("canvas");
+    kanvas.className = "uranus-bintang";
+    kanvas.setAttribute("aria-hidden", "true");
+    hero.prepend(kanvas);
+    const ctx = kanvas.getContext("2d");
+
+    const bulan = [
+      ["Miranda", 0.45, 0.10], ["Ariel", 0.60, 0.22], ["Umbriel", 0.92, 0.16],
+      ["Titania", 0.94, 0.62], ["Oberon", 0.55, 0.88],
+    ];
+    let w = 0, h = 0, titik = [], mouse = null, bingkai = 0, terlihat = true;
+
+    function ukur() {
+      const dpr = window.devicePixelRatio || 1;
+      w = hero.clientWidth;
+      h = hero.clientHeight;
+      kanvas.width = w * dpr;
+      kanvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const jumlah = Math.min(110, Math.round((w * h) / 13000));
+      titik = Array.from({ length: jumlah }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+      }));
+      gambar();
+    }
+
+    function garis(a, b, warna, alfa) {
+      ctx.strokeStyle = `rgba(${warna}, ${alfa})`;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+
+    function bulat(x, y, r, warna) {
+      ctx.fillStyle = warna;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function gambar() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      const posisiBulan = (w < 600 ? [] : bulan).map(([nama, fx, fy]) => ({ nama, x: fx * w, y: fy * h }));
+      const semua = titik.concat(posisiBulan);
+
+      titik.forEach((a, i) => {
+        for (let j = i + 1; j < semua.length; j++) {
+          const jarak = Math.hypot(a.x - semua[j].x, a.y - semua[j].y);
+          if (jarak < 110) garis(a, semua[j], "143, 227, 234", 0.16 * (1 - jarak / 110));
+        }
+        bulat(a.x, a.y, 1.6, "#cfe9f5");
+      });
+
+      if (mouse) {
+        semua.forEach((a) => {
+          const jarak = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (jarak < 190) garis(a, mouse, "111, 211, 220", 0.7 * (1 - jarak / 190));
+        });
+      }
+
+      posisiBulan.forEach((b) => {
+        const dekat = mouse && Math.hypot(b.x - mouse.x, b.y - mouse.y) < 90;
+        ctx.shadowColor = "#6fd3dc";
+        ctx.shadowBlur = dekat ? 18 : 8;
+        bulat(b.x, b.y, dekat ? 7 : 4, "#8fe3ea");
+        ctx.shadowBlur = 0;
+        if (dekat) {
+          ctx.font = "600 14px 'DM Sans', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#f1f6fb";
+          ctx.fillText(b.nama, b.x, b.y + 26);
+        }
+      });
+    }
+
+    function jalan() {
+      titik.forEach((a) => {
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+      });
+      gambar();
+      bingkai = terlihat ? requestAnimationFrame(jalan) : 0;
+    }
+
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (diam) gambar();
+    });
+    hero.addEventListener("pointerleave", () => {
+      mouse = null;
+      if (diam) gambar();
+    });
+
+    new ResizeObserver(ukur).observe(hero);
+    if (!diam) {
+      new IntersectionObserver(([entri]) => {
+        terlihat = entri.isIntersecting;
+        if (terlihat && !bingkai) bingkai = requestAnimationFrame(jalan);
+      }).observe(hero);
+    }
+  }
+
+  if (diam || !adaMouse) return;
+
+  const kursor = document.createElement("div");
+  kursor.className = "uranus-kursor";
+  kursor.setAttribute("aria-hidden", "true");
+  document.body.appendChild(kursor);
+
+  let tx = 0, ty = 0, x = 0, y = 0, berjalan = false;
+
+  function gerak() {
+    x += (tx - x) * 0.18;
+    y += (ty - y) * 0.18;
+    kursor.style.transform = `translate(${x}px, ${y}px)`;
+    berjalan = Math.abs(tx - x) + Math.abs(ty - y) > 0.5;
+    if (berjalan) requestAnimationFrame(gerak);
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    tx = e.clientX;
+    ty = e.clientY;
+    kursor.classList.add("tampil");
+    if (!berjalan) { berjalan = true; requestAnimationFrame(gerak); }
+
+    if (planet) {
+      const dx = (tx / window.innerWidth - 0.5) * -30;
+      const dy = (ty / window.innerHeight - 0.5) * -30;
+      planet.style.transform = `translate(${dx}px, ${dy}px)`;
+    }
+  });
+
+  document.addEventListener("mouseover", (e) => {
+    kursor.classList.toggle("aktif", !!e.target.closest("a, button, label, input"));
+    if (e.target.tagName === "IFRAME") kursor.classList.remove("tampil");
+  });
+
+  document.documentElement.addEventListener("mouseleave", () => kursor.classList.remove("tampil"));
+})();
+  </script>
 </body>
 
 </html>
