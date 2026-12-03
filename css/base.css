@@ -5,9 +5,11 @@
   --tinta-lembut: #3a4560;
   --abu: #566178;
   --garis: #d6dbe5;
-  --biru: #2f49e8;
-  --biru-tua: #2236c0;
-  --biru-muda: #e3e7fb;
+  --biru: #0e7490;
+  --biru-tua: #155e75;
+  --biru-muda: #d5f1f4;
+  --uranus: #6fd3dc;
+  --uranus-tua: #2a8fa8;
   --stabilo: #ffe15a;
 
   --font-judul: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
@@ -120,11 +122,12 @@ ol {
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 0 0 3px var(--uranus), 0 0 22px #6fd3dc99;
 }
 
 .btn:active {
@@ -160,7 +163,6 @@ mark {
   box-decoration-break: clone;
 }
 
-/* Judul tiap bagian */
 .section-head {
   max-width: 640px;
   margin-bottom: 48px;
@@ -336,4 +338,44 @@ mark {
   .btn {
     width: 100%;
   }
+}
+
+.uranus-kursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.uranus-kursor.tampil { opacity: 1; }
+.uranus-kursor::before,
+.uranus-kursor::after { content: ""; position: absolute; border-radius: 50%; }
+
+.uranus-kursor::before {
+  width: 18px;
+  height: 46px;
+  left: -9px;
+  top: -23px;
+  border: 2px solid var(--uranus-tua);
+  opacity: 0;
+  transform: rotate(8deg) scale(.4);
+  transition: .25s;
+}
+.uranus-kursor.aktif::before { opacity: 1; transform: rotate(8deg) scale(1); }
+.uranus-kursor::after {
+  width: 8px;
+  height: 8px;
+  left: -4px;
+  top: -4px;
+  background: var(--uranus);
+  box-shadow: 0 0 10px var(--uranus);
+  animation: uranus-orbit 2.4s linear infinite;
+}
+@keyframes uranus-orbit {
+  from { transform: rotate(0) translateX(20px); }
+  to   { transform: rotate(360deg) translateX(20px); }
 }
