@@ -716,3 +716,36 @@
     height: 60px;
   }
 }
+
+.hero { position: relative; isolation: isolate; }
+.uranus-planet {
+  position: absolute;
+  top: 24px;
+  left: 47%;
+  width: clamp(150px, 17vw, 270px);
+  z-index: -1;
+  pointer-events: none;
+  transition: transform .4s ease-out;
+}
+.uranus-planet svg { display: block; width: 100%; overflow: visible; animation: uranus-apung 7s ease-in-out infinite; }
+@keyframes uranus-apung { 50% { transform: translateY(-10px); } }
+@media (max-width: 800px) {
+  .uranus-planet { left: auto; right: 8px; width: 130px; opacity: .35; }
+}
+
+.hero { background: radial-gradient(circle at 70% 25%, #123047, #0a1020 60%); color: #f1f6fb; }
+.hero-nama span:last-child { color: #8fe3ea; }
+.hero-lead { color: #b8c4d9; }
+.hero .btn-utama { background: #6fd3dc; color: #0a1020; }
+.hero .btn-utama:hover { background: #a5e8ee; }
+.hero .kartu { color: var(--tinta); }
+.hero .kartu-atas::before { background: #0a1020; }
+.uranus-planet g { stroke: #8fe3ea; }
+.uranus-bintang { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+.thumb-bukti { transition: border-color .3s, box-shadow .3s, translate .3s; }
+.demo-tabs .tab-list label { transition: background-color .3s, color .3s, border-color .3s, transform .3s, translate .3s, box-shadow .3s; }
+.thumb-bukti:hover, .demo-tabs .tab-list label:hover { box-shadow: 0 0 0 3px var(--uranus), 0 0 22px #6fd3dc99; translate: 0 -2px; }
+.kartu { transition: transform .7s cubic-bezier(.3, 1.7, .5, 1), box-shadow .3s; }
+.kartu:hover { box-shadow: 0 0 40px #6fd3dcaa; }
+.tabel-prestasi tbody tr:not(.grup):hover { background: #6fd3dc22; }
