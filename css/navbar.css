@@ -29,21 +29,21 @@
 }
 
 .logo-mark {
-  position: relative;
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  display: inline-grid;
+  display: grid;
   place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: transparent;
+  color: var(--putih);
+  font-size: 1.125rem;
+  font-weight: 800;
   transition: transform 0.3s ease;
 }
 
 .logo-mark img {
-  display: block;
   width: 100%;
   height: 100%;
-  max-width: 100%;
   object-fit: contain;
 }
 
@@ -115,7 +115,10 @@
   outline-color: #8fe3ea;
 }
 
-.logo-mark { position: relative; }
+.logo-mark { 
+  position: relative;
+           }
+
 .logo-mark::after {
   content: "";
   position: absolute;
